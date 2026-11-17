@@ -225,7 +225,11 @@
     var add = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return d; };
     var fmt = function (d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
     var out = el.querySelector('[data-eta-dates]');
-    if (out) out.textContent = fmt(add(parseInt(el.dataset.min, 10))) + ' – ' + fmt(add(parseInt(el.dataset.max, 10)));
+    if (!out) return;
+    var min = parseInt(el.dataset.min, 10), max = parseInt(el.dataset.max, 10);
+    out.textContent = min === max ? fmt(add(min)) : fmt(add(min)) + ' – ' + fmt(add(max));
+    var wrap = out.closest('[data-eta-wrap]');
+    if (wrap) wrap.hidden = false;
   }
 
   function init(root) {

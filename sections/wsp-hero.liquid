@@ -375,6 +375,10 @@
               {%- if section.settings.show_express -%}<div class="dgp-shoppay">{{ form | payment_button }}</div>{%- endif -%}
             {%- endform -%}
           </product-form>
+          {%- comment -%} Delivery estimate: dg-theme.js fills in the date ([data-eta]); without JS it still reads "in about N days". {%- endcomment -%}
+          {%- if section.settings.delivery_days > 0 -%}
+            <p class="wsp-guarantee-line wsp-eta" data-eta data-min="{{ section.settings.delivery_days }}" data-max="{{ section.settings.delivery_days }}">{% render 'dg-icon', name: 'truck' %}<span>{{ section.settings.delivery_text | escape }} <strong>{{ section.settings.delivery_days }} days</strong><span data-eta-wrap hidden>, around <strong data-eta-dates></strong></span>. Every order is tracked.</span></p>
+          {%- endif -%}
           {%- if section.settings.guarantee_line != blank -%}
             <p class="wsp-guarantee-line">{% render 'dg-icon', name: 'shield' %}<span>{{ section.settings.guarantee_line | escape }}</span></p>
           {%- endif -%}
@@ -439,6 +443,8 @@
     { "type": "text", "id": "offer_label", "label": "Offer selector label", "default": "Choose your patches" },
     { "type": "inline_richtext", "id": "bonus_line", "label": "Bonus line (under the guarantee)", "info": "e.g. the free guide emailed after ordering. Leave empty to hide." },
     { "type": "text", "id": "guarantee_line", "label": "Line under the button", "default": "Try them for 30 days. If you don't love your mornings, get your money back." },
+    { "type": "text", "id": "delivery_text", "label": "Delivery line", "default": "Order today, arrives in about", "info": "Shown under the buttons, followed by the number of days and the estimated date." },
+    { "type": "range", "id": "delivery_days", "label": "Delivery time (days)", "min": 0, "max": 30, "step": 1, "default": 9, "info": "Use the supplier's real delivery estimate. 0 hides the line." },
     { "type": "checkbox", "id": "sticky_bar", "label": "Sticky buy bar on mobile", "default": true },
     { "type": "checkbox", "id": "show_express", "label": "Show Shop Pay / express button under Buy now", "default": false, "info": "Checkout already offers Shop Pay, Apple Pay and PayPal at the top, so this is off to keep the page to one clear button." },
     { "type": "checkbox", "id": "full_slides", "label": "Show whole carousel images on phones", "default": false, "info": "Square slides keep their full width and height, so text on the image is never cut off." },
