@@ -1,0 +1,113 @@
+{
+  "sections": {
+    "quiz": {
+      "type": "wsp-quiz",
+      "blocks": {
+        "face": {
+          "type": "result",
+          "settings": {
+            "key": "face",
+            "product": "wrinkle-smooth-face-set",
+            "name": "Wrinkle Smooth Face Set",
+            "note": "2 sets for $60",
+            "covers": "1 forehead patch with a piece for the frown lines, plus 4 crescent patches for under-eyes, crow's feet or smile lines."
+          }
+        },
+        "fnc": {
+          "type": "result",
+          "settings": {
+            "key": "fnc",
+            "product": "wrinkle-smooth-face-neck-chest-set",
+            "name": "Face, Neck & Chest Set",
+            "note": "2 for $100",
+            "covers": "11 pieces: forehead, 6 eye patches, 2 cheek patches, a neck patch and a chest pad."
+          }
+        },
+        "forehead": {
+          "type": "result",
+          "settings": {
+            "key": "forehead",
+            "product": "wrinkle-smooth-forehead-patch",
+            "name": "Forehead Patch",
+            "note": "Buy 2, get 1 free",
+            "covers": "One patch across the forehead, with a center piece over the frown lines between your brows."
+          }
+        },
+        "eyes": {
+          "type": "result",
+          "settings": {
+            "key": "eyes",
+            "product": "wrinkle-smooth-eye-patches",
+            "name": "Eye Patches",
+            "note": "Buy 2, get 1 free",
+            "covers": "A left and right pair that sits along the outer corner of the eye and under it."
+          }
+        },
+        "smile": {
+          "type": "result",
+          "settings": {
+            "key": "smile",
+            "product": "wrinkle-smooth-smile-line-patches",
+            "name": "Smile Line Patches",
+            "note": "Buy 2, get 1 free",
+            "covers": "A left and right pair for the lines from your nose to the corners of your mouth."
+          }
+        },
+        "lips": {
+          "type": "result",
+          "settings": {
+            "key": "lips",
+            "product": "wrinkle-smooth-lip-line-patches",
+            "name": "Lip Line Patches",
+            "note": "Buy 2, get 1 free",
+            "covers": "An upper-lip and a lower-lip patch for the fine lines around your mouth."
+          }
+        },
+        "chest": {
+          "type": "result",
+          "settings": {
+            "key": "chest",
+            "product": "wrinkle-smooth-chest-pad",
+            "name": "Chest Pad",
+            "note": "3-pack $50",
+            "covers": "A T-shaped pad for the chest creases that come from sleeping on your side."
+          }
+        },
+        "hands": {
+          "type": "result",
+          "settings": {
+            "key": "hands",
+            "product": "wrinkle-smooth-hand-patches",
+            "name": "Hand Patches",
+            "note": "Buy 2, get 1 free",
+            "covers": "Shaped to cover the back of your hand overnight."
+          }
+        }
+      },
+      "block_order": [
+        "face",
+        "fnc",
+        "forehead",
+        "eyes",
+        "smile",
+        "lips",
+        "chest",
+        "hands"
+      ],
+      "settings": {
+        "eyebrow": "60-second skin quiz",
+        "heading": "Which patches fit <em>your lines?</em>",
+        "intro": "<p>Answer 5 quick questions about where your lines show up and how you sleep. We'll match you with the patches made for those areas.</p>",
+        "start_label": "Start the quiz",
+        "intro_note": "5 questions · no email needed",
+        "cta_label": "See my match",
+        "trust_line": "Free shipping on orders $40+ · 30-day money-back guarantee",
+        "padding_top": 24,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "quiz"
+  ]
+}

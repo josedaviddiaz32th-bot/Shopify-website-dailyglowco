@@ -1,0 +1,181 @@
+{%- comment -%}
+  Skin quiz landing page: a few tap-to-answer questions about where the lines are and
+  how you sleep, then a matched product (picked from the "Result" blocks) with reasons
+  drawn from the answers. Scoring and reason copy live in assets/wsp-quiz.js.
+{%- endcomment -%}
+{{ 'daily-glow.css' | asset_url | stylesheet_tag }}
+{{ 'wsp-quiz.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wsp-quiz.js' | asset_url }}" defer="defer"></script>
+
+<section class="dg dg--mist wsp-quiz" data-quiz style="--dg-pt: {{ section.settings.padding_top }}px; --dg-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="dg__wrap wsp-quiz__wrap">
+    <div class="wsp-quiz__card">
+
+      <div class="wsp-quiz__top" data-quiz-top hidden>
+        <button type="button" class="wsp-quiz__back" data-quiz-back aria-label="Previous question">{% render 'dg-icon', name: 'chevron-left' %}</button>
+        <div class="wsp-quiz__bar" aria-hidden="true"><span data-quiz-bar></span></div>
+        <span class="wsp-quiz__count" data-quiz-count></span>
+      </div>
+
+      {%- comment -%} Intro {%- endcomment -%}
+      <div class="wsp-quiz__step is-on" data-step="intro">
+        {%- if section.settings.eyebrow != blank %}<p class="dg__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif -%}
+        <h1 class="dg__title wsp-quiz__h">{{ section.settings.heading }}</h1>
+        {%- if section.settings.intro != blank %}<div class="dg__lede wsp-quiz__lede">{{ section.settings.intro }}</div>{% endif -%}
+        <button type="button" class="dg-btn dg-btn--primary wsp-quiz__go" data-quiz-start>{{ section.settings.start_label | escape }}</button>
+        <p class="wsp-quiz__fine">{{ section.settings.intro_note | escape }}</p>
+      </div>
+
+      {%- comment -%} Q1: areas (pick several) {%- endcomment -%}
+      <div class="wsp-quiz__step" data-step="areas" data-multi>
+        <h2 class="wsp-quiz__q">Where do you notice lines the most?</h2>
+        <p class="wsp-quiz__hint">Pick all that apply.</p>
+        <div class="wsp-quiz__opts">
+          <button type="button" class="wsp-quiz__opt" data-value="forehead" aria-pressed="false"><span class="wsp-quiz__tick"></span><span><strong>Forehead</strong><small>Horizontal lines across the forehead</small></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="brows" aria-pressed="false"><span class="wsp-quiz__tick"></span><span><strong>Between the brows</strong><small>The "11s" or frown lines</small></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="eyes" aria-pressed="false"><span class="wsp-quiz__tick"></span><span><strong>Around the eyes</strong><small>Crow's feet and under-eye lines</small></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="smile" aria-pressed="false"><span class="wsp-quiz__tick"></span><span><strong>Smile lines</strong><small>From the nose to the corners of the mouth</small></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="lips" aria-pressed="false"><span class="wsp-quiz__tick"></span><span><strong>Around the lips</strong><small>Fine lines above and below the lips</small></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="chest" aria-pressed="false"><span class="wsp-quiz__tick"></span><span><strong>Neck and chest</strong><small>Creases on the neck or chest</small></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="hands" aria-pressed="false"><span class="wsp-quiz__tick"></span><span><strong>Back of the hands</strong><small>Crepey or lined skin</small></span></button>
+        </div>
+        <button type="button" class="dg-btn dg-btn--primary wsp-quiz__next" data-quiz-next disabled>Continue</button>
+      </div>
+
+      {%- comment -%} Q2: when they show {%- endcomment -%}
+      <div class="wsp-quiz__step" data-step="when">
+        <h2 class="wsp-quiz__q">When do they bother you most?</h2>
+        <div class="wsp-quiz__opts">
+          <button type="button" class="wsp-quiz__opt" data-value="morning"><span class="wsp-quiz__tick"></span><span><strong>First thing in the morning</strong><small>Creases from the pillow that take a while to fade</small></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="expression"><span class="wsp-quiz__tick"></span><span><strong>When I smile, squint or frown</strong><small>They show up with my expressions</small></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="allday"><span class="wsp-quiz__tick"></span><span><strong>All day now</strong><small>They stay even when my face is relaxed</small></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="unsure"><span class="wsp-quiz__tick"></span><span><strong>I'm not sure</strong></span></button>
+        </div>
+      </div>
+
+      {%- comment -%} Q3: sleep position {%- endcomment -%}
+      <div class="wsp-quiz__step" data-step="sleep">
+        <h2 class="wsp-quiz__q">How do you usually sleep?</h2>
+        <div class="wsp-quiz__opts">
+          <button type="button" class="wsp-quiz__opt" data-value="side"><span class="wsp-quiz__tick"></span><span><strong>On my side</strong></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="stomach"><span class="wsp-quiz__tick"></span><span><strong>On my stomach</strong></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="back"><span class="wsp-quiz__tick"></span><span><strong>On my back</strong></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="mix"><span class="wsp-quiz__tick"></span><span><strong>A bit of everything</strong></span></button>
+        </div>
+      </div>
+
+      {%- comment -%} Q4: what they've tried {%- endcomment -%}
+      <div class="wsp-quiz__step" data-step="tried">
+        <h2 class="wsp-quiz__q">What have you tried so far?</h2>
+        <div class="wsp-quiz__opts">
+          <button type="button" class="wsp-quiz__opt" data-value="creams"><span class="wsp-quiz__tick"></span><span><strong>Creams and serums</strong></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="injections"><span class="wsp-quiz__tick"></span><span><strong>Botox or fillers</strong></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="tape"><span class="wsp-quiz__tick"></span><span><strong>Tape or other patches</strong></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="nothing"><span class="wsp-quiz__tick"></span><span><strong>Nothing yet</strong></span></button>
+        </div>
+      </div>
+
+      {%- comment -%} Q5: what a win looks like {%- endcomment -%}
+      <div class="wsp-quiz__step" data-step="goal">
+        <h2 class="wsp-quiz__q">What would make this a win for you?</h2>
+        <div class="wsp-quiz__opts">
+          <button type="button" class="wsp-quiz__opt" data-value="mornings"><span class="wsp-quiz__tick"></span><span><strong>Waking up to smoother-looking skin</strong></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="noneedles"><span class="wsp-quiz__tick"></span><span><strong>Skipping needles and clinic visits</strong></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="simple"><span class="wsp-quiz__tick"></span><span><strong>A routine simple enough to stick with</strong></span></button>
+          <button type="button" class="wsp-quiz__opt" data-value="budget"><span class="wsp-quiz__tick"></span><span><strong>Spending less than on treatments</strong></span></button>
+        </div>
+      </div>
+
+      {%- comment -%} Short "matching" pause {%- endcomment -%}
+      <div class="wsp-quiz__step wsp-quiz__wait" data-step="wait" aria-live="polite">
+        <span class="wsp-quiz__spin" aria-hidden="true"></span>
+        <p>Finding your match…</p>
+      </div>
+
+      {%- comment -%} Result {%- endcomment -%}
+      <div class="wsp-quiz__step" data-step="result" tabindex="-1">
+        <p class="dg__eyebrow">Your match</p>
+        <h2 class="wsp-quiz__q wsp-quiz__rh" data-quiz-title></h2>
+        <p class="wsp-quiz__for" data-quiz-for></p>
+
+        {%- for block in section.blocks -%}
+          {%- assign bp = block.settings.product -%}
+          {%- if bp == blank -%}{%- continue -%}{%- endif -%}
+          <div class="wsp-quiz__match" data-match="{{ block.settings.key }}" data-name="{{ block.settings.name | default: bp.title | escape }}" hidden {{ block.shopify_attributes }}>
+            <a class="wsp-quiz__img" href="{{ bp.url }}?quiz={{ block.settings.key }}">
+              {%- assign img = block.settings.image | default: bp.featured_image -%}
+              {%- if img -%}{{ img | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 600px) 520px, calc(100vw - 72px)', alt: bp.title | escape }}{%- endif -%}
+            </a>
+            <div class="wsp-quiz__mbody">
+              <h3>{{ block.settings.name | default: bp.title | escape }}</h3>
+              <p class="wsp-quiz__price">{% if bp.price_varies %}From {% endif %}{{ bp.price_min | money }}{% if block.settings.note != blank %}<span>{{ block.settings.note | escape }}</span>{% endif %}</p>
+              {%- if block.settings.covers != blank %}<p class="wsp-quiz__covers">{{ block.settings.covers | escape }}</p>{% endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+
+        <ul class="wsp-quiz__why" data-quiz-why></ul>
+        <a class="dg-btn dg-btn--primary wsp-quiz__go" data-quiz-cta href="#">{{ section.settings.cta_label | escape }}</a>
+        {%- if section.settings.trust_line != blank -%}
+          <p class="wsp-quiz__trust">{% render 'dg-icon', name: 'shield' %}<span>{{ section.settings.trust_line | escape }}</span></p>
+        {%- endif -%}
+
+        <div class="wsp-quiz__extra" data-quiz-extra hidden>
+          <p class="wsp-quiz__extra-h">Also worth adding</p>
+          <a class="wsp-quiz__extra-card" data-quiz-extra-link href="#">
+            <span class="wsp-quiz__extra-img" data-quiz-extra-img></span>
+            <span class="wsp-quiz__extra-txt"><strong data-quiz-extra-name></strong><small data-quiz-extra-why></small></span>
+            {% render 'dg-icon', name: 'chevron-right' %}
+          </a>
+        </div>
+
+        <button type="button" class="wsp-quiz__retake" data-quiz-retake>Retake the quiz</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Skin quiz",
+  "tag": "div",
+  "class": "section-wsp-quiz",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "60-second skin quiz" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Which patches fit <em>your lines?</em>" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Answer 5 quick questions about where your lines show up and how you sleep. We'll match you with the patches made for those areas.</p>" },
+    { "type": "text", "id": "start_label", "label": "Start button", "default": "Start the quiz" },
+    { "type": "text", "id": "intro_note", "label": "Small print under the start button", "default": "5 questions · no email needed" },
+    { "type": "text", "id": "cta_label", "label": "Result button", "default": "See my match" },
+    { "type": "text", "id": "trust_line", "label": "Line under the result button", "default": "Free shipping on orders $40+ · 30-day money-back guarantee" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top", "min": 0, "max": 120, "step": 4, "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom", "min": 0, "max": 120, "step": 4, "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "result",
+      "name": "Result",
+      "settings": [
+        { "type": "select", "id": "key", "label": "Shown for", "default": "face", "options": [
+          { "value": "face", "label": "Face Set (2+ face areas)" },
+          { "value": "fnc", "label": "Face, Neck & Chest Set (face + neck/chest)" },
+          { "value": "forehead", "label": "Forehead / between the brows only" },
+          { "value": "eyes", "label": "Eyes only" },
+          { "value": "smile", "label": "Smile lines only" },
+          { "value": "lips", "label": "Lips" },
+          { "value": "chest", "label": "Neck & chest" },
+          { "value": "hands", "label": "Hands" }
+        ] },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "name", "label": "Name shown", "info": "Leave empty to use the product title." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Leave empty to use the product's main image." },
+        { "type": "text", "id": "note", "label": "Offer note next to the price", "info": "Only real, current offers, e.g. '2 sets for $60'." },
+        { "type": "text", "id": "covers", "label": "What it covers" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Skin quiz" }]
+}
+{% endschema %}
