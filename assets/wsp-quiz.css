@@ -10,7 +10,7 @@
 .wsp-quiz [data-step="intro"] { text-align: center; padding: 18px 0 6px; }
 .wsp-quiz__h { font-size: clamp(30px, 7vw, 42px); }
 .wsp-quiz__lede { margin: 0 auto 26px; max-width: 440px; }
-.wsp-quiz__go { width: 100%; max-width: 420px; }
+.wsp-quiz__go { width: 100%; max-width: 420px; border: 0; cursor: pointer; font-family: inherit; }
 .wsp-quiz__fine { margin: 12px 0 0; font-size: 13px; color: var(--dg-muted); }
 
 .wsp-quiz__top { display: flex; align-items: center; gap: 12px; margin: -6px 0 22px; }
@@ -32,7 +32,7 @@
 .wsp-quiz__opt[aria-pressed="true"], .wsp-quiz__opt.is-picked { border-color: var(--dg-orange); background: #FFF6EC; }
 .wsp-quiz__opt[aria-pressed="true"] .wsp-quiz__tick, .wsp-quiz__opt.is-picked .wsp-quiz__tick { background: var(--dg-orange); border-color: var(--dg-orange); }
 .wsp-quiz__opt[aria-pressed="true"] .wsp-quiz__tick::after, .wsp-quiz__opt.is-picked .wsp-quiz__tick::after { content: ""; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.wsp-quiz__next { width: 100%; margin-top: 18px; border: 0; cursor: pointer; font-family: inherit; }
+.wsp-quiz__next { position: sticky; bottom: 14px; z-index: 2; width: 100%; margin-top: 18px; border: 0; cursor: pointer; font-family: inherit; }
 .wsp-quiz__next:disabled { opacity: .45; cursor: default; box-shadow: none; transform: none; }
 
 .wsp-quiz__wait { text-align: center; padding: 90px 0; }
@@ -46,7 +46,7 @@
 .wsp-quiz__for { margin: 0 0 16px; font-size: 15px; color: var(--dg-muted); }
 .wsp-quiz__match { border-radius: 18px; overflow: hidden; background: var(--dg-mist); }
 .wsp-quiz__img { display: block; }
-.wsp-quiz__img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.wsp-quiz__img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .wsp-quiz__mbody { padding: 14px 16px 16px; }
 .wsp-quiz__mbody h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; color: var(--dg-teal); }
 .wsp-quiz__price { margin: 0; font-size: 16px; font-weight: 700; color: var(--dg-teal); }

@@ -107,7 +107,6 @@
               {%- if img -%}{{ img | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 600px) 520px, calc(100vw - 72px)', alt: bp.title | escape }}{%- endif -%}
             </a>
             <div class="wsp-quiz__mbody">
-              <h3>{{ block.settings.name | default: bp.title | escape }}</h3>
               <p class="wsp-quiz__price">{% if bp.price_varies %}From {% endif %}{{ bp.price_min | money }}{% if block.settings.note != blank %}<span>{{ block.settings.note | escape }}</span>{% endif %}</p>
               {%- if block.settings.covers != blank %}<p class="wsp-quiz__covers">{{ block.settings.covers | escape }}</p>{% endif -%}
             </div>
